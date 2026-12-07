@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семён Борисовский — Инженерные системы, BIM и автоматизация ЖКХ</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header {
+            padding: 40px 0 30px;
+            border-bottom: 1px solid var(--border);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        h1 { font-size: 2.2rem; margin-bottom: 8px; }
+        .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 700px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--accent); }
+        .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+        .card ul { padding-left: 18px; }
+        .project-box {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid var(--accent);
+            border-radius: 14px;
+            padding: 28px;
+            margin: 30px 0;
+        }
+        .project-box h2 { font-size: 1.5rem; margin-bottom: 10px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0 20px; }
+        .tag {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+        .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .btn-primary { background: var(--accent); color: #0f172a; }
+        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+        .btn-outline { border: 1px solid var(--border); color: var(--text); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">Москва • Готов к стажировке и работе</div>
+            <h1>Семён Борисовский</h1>
+            <p class="subtitle">
+                Инженерные системы зданий (ОВиК / ВК / ЭОМ), BIM-проектирование и автоматизация диспетчеризации ЖКХ. 
+                Соединяю практический опыт монтажа (4-й разряд) с системным анализом и цифровыми технологиями.
+            </p>
+        </header>
+
+        <section class="project-box">
+            <h2>Флагманский проект: Smart-ITP-Monitor</h2>
+            <p style="color: #cbd5e1; margin-bottom: 12px;">
+                Прототип системы диспетчеризации и предиктивного мониторинга Индивидуального теплового пункта (ИТП) и инженерных сетей МКД. 
+                Перевод эксплуатации зданий с реактивного устранения аварий на data-driven контроль телеметрии.
+            </p>
+            <div class="tags">
+                <span class="tag">Физика ИТП (P1/P2, T1/T2)</span>
+                <span class="tag">RS-485 / Modbus</span>
+                <span class="tag">BPMN 2.0 и SRS (ТЗ)</span>
+                <span class="tag">PostgreSQL (CTE, Window Functions)</span>
+                <span class="tag">Python 3 (детекция аномалий)</span>
+            </div>
+            <div class="buttons">
+                <a href="https://github.com/semionbors-tech/Smart-ITP-Monitor" target="_blank" class="btn btn-primary">Открыть на GitHub</a>
+                <a href="https://gitverse.ru/SEMIONBORSGI/Smart_ITP_monitor" target="_blank" class="btn btn-outline">Открыть на GitVerse</a>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h3>Инженерная база (4-й разряд)</h3>
+                <ul>
+                    <li>СПО: Мастер инженерных систем ЖКХ (электрика, сантехника, электрогазосварка).</li>
+                    <li>Понимание гидравлики, тепловых пунктов и узлов учета на практике.</li>
+                    <li>Освоение AutoCAD и Revit MEP (ОВиК / ВК, шаблоны ADSK).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>IT и системный анализ</h3>
+                <ul>
+                    <li>Профпереподготовка ТГУ: Системный аналитик.</li>
+                    <li>Проектирование БД (PostgreSQL / SQLite), SQL-аналитика.</li>
+                    <li>Опыт преподавания IT-дисциплин (БД, XML, Web, AI) в колледже IThub.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Бэкграунд и языки</h3>
+                <ul>
+                    <li>Английский язык: <strong>B2 Upper-Intermediate</strong> (свободное чтение технической документации).</li>
+                    <li>Срочная служба в ВС РФ пройдена.</li>
+                    <li>Высшее образование (в процессе): направление 08.03.01 «Строительство».</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <div>© 2026 Семён Борисовский</div>
+            <div>
+                <a href="mailto:semion.borisovi@mail.ru">semion.borisovi@mail.ru</a> • 
+                <a href="https://github.com/semionbors-tech" target="_blank">GitHub</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
