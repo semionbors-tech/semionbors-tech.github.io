@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Семён Борисовский — Инженерные системы (ОВиК/ВК), BIM и автоматизация ЖКХ</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #273549; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+      --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px 14px 60px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .status-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac; padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 500; margin-bottom: 16px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 24px; }
+    h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
+    .subtitle { font-size: 1.02rem; color: #cbd5e1; max-width: 760px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); transition: 0.2s; }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .project-card, .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin-bottom: 24px; }
+    .section-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    h2 { font-size: 1.45rem; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tag { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28); color: #bae6fd; padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; font-family: monospace; }
+    .simulator { background: #0b1120; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+    .sim-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .sim-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 8px; font-size: 0.84rem; cursor: pointer; }
+    .sim-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .metric-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .metric-label { font-size: 0.78rem; color: var(--muted); }
+    .metric-value { font-size: 1.25rem; font-weight: 700; font-family: monospace; margin-top: 2px; }
+    .alert-box { padding: 10px 14px; border-radius: 8px; font-family: monospace; font-size: 0.85rem; border-left: 4px solid var(--ok); background: rgba(34, 197, 94, 0.1); color: #bbf7d0; }
+    .alert-box.warn { border-left-color: var(--warn); background: rgba(245, 158, 11, 0.12); color: #fde68a; }
+    .alert-box.danger { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.12); color: #fecaca; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .skill-card h3 { font-size: 1.08rem; color: var(--accent); margin-bottom: 12px; }
+    .skill-card ul { list-style: none; }
+    .skill-card li { position: relative; padding-left: 16px; margin-bottom: 8px; color: #cbd5e1; font-size: 0.92rem; }
+    .skill-card li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; max-width: 340px; width: 100%; text-align: center; }
+    .modal-box img { width: 220px; height: 220px; background: #fff; padding: 10px; border-radius: 12px; margin: 14px auto; display: block; }
+    footer { border-top: 1px solid var(--border); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="status-badge"><span class="status-dot"></span> Москва • Инженерные системы (ОВиК/ВК), АСУ ТП и системный анализ</div>
+      <h1>Семён Борисовский</h1>
+      <p class="subtitle">Соединяю практический опыт монтажа и эксплуатации инженерных сетей ЖКХ (4-й разряд электрика и сантехника) с системным анализом, BIM и автоматизацией диспетчеризации.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="openQrBtn" type="button">Показать QR-код визитки</button>
+        <button class="btn" id="copyPitchBtn" type="button">Скопировать визитку для HR</button>
+        <a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://gitverse.ru" target="_blank" rel="noopener">GitVerse</a>
+      </div>
+    </header>
+
+    <section class="project-card">
+      <div class="section-label">Флагманский проект</div>
+      <h2>Smart-ITP-Monitor</h2>
+      <p style="color:#cbd5e1; margin-bottom:16px;">Прототип системы диспетчеризации и предиктивного мониторинга Индивидуального теплового пункта (ИТП) и инженерных сетей МКД.</p>
+      <div class="tags">
+        <span class="tag">Физика ИТП (P1/P2, T1/T2)</span>
+        <span class="tag">RS-485 / Modbus</span>
+        <span class="tag">BPMN 2.0 и SRS</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Python 3</span>
+      </div>
+      <div class="simulator">
+        <strong style="font-size:0.92rem;">Интерактивный симулятор детектора аномалий ИТП:</strong>
+        <div class="sim-controls">
+          <button class="sim-btn active" data-mode="normal" type="button">Штатный режим</button>
+          <button class="sim-btn" data-mode="leak" type="button">Утечка / порыв</button>
+          <button class="sim-btn" data-mode="air" type="button">Завоздушивание</button>
+          <button class="sim-btn" data-mode="offline" type="button">Обрыв Modbus</button>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-box"><div class="metric-label">Давление подачи (P1)</div><div class="metric-value" id="valP1">6.4 бар</div></div>
+          <div class="metric-box"><div class="metric-label">Давление обратки (P2)</div><div class="metric-value" id="valP2">4.8 бар</div></div>
+          <div class="metric-box"><div class="metric-label">Темп. подачи (T1)</div><div class="metric-value" id="valT1">82.0 °C</div></div>
+          <div class="metric-box"><div class="metric-label">Темп. обратки (T2)</div><div class="metric-value" id="valT2">54.5 °C</div></div>
+        </div>
+        <div class="alert-box" id="simAlert">[OK] БР-00: ΔP = 1.6 бар, ΔT = 27.5 °C. Гидравлический и температурный режимы в норме.</div>
+      </div>
+    </section>
+
+    <section class="skills-grid">
+      <div class="skill-card">
+        <h3>Инженерная база (4-й разряд)</h3>
+        <ul>
+          <li>СПО: Мастер инженерных систем ЖКХ (электрик 4 разряда, сантехник 4 разряда).</li>
+          <li>Гидравлика, тепловые пункты (ИТП) и узлы учёта.</li>
+          <li>Базовый AutoCAD и Revit MEP (ОВиК / ВК).</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>IT и системный анализ</h3>
+        <ul>
+          <li>Переподготовка ТГУ: Системный аналитик и проектирование систем.</li>
+          <li>Проектирование БД (PostgreSQL / SQLite), SQL, Python 3.</li>
+          <li>Опыт преподавания IT-дисциплин в колледже.</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Бэкграунд и языки</h3>
+        <ul>
+          <li>Английский язык: <strong>B2 Upper-Intermediate</strong>.</li>
+          <li>Срочная служба в ВС РФ пройдена.</li>
+          <li>Переподготовка по государственному и муниципальному управлению.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Семён Борисовский</div>
+      <div><a href="mailto:semion.borisovi@mail.ru">semion.borisovi@mail.ru</a></div>
+    </footer>
+  </div>
+
+  <div class="modal" id="qrModal">
+    <div class="modal-box">
+      <h3>Портфолио Семёна Борисовского</h3>
+      <img src="https://qrserver.com" alt="QR-код сайта" />
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Наведите камеру телефона для открытия визитки</p>
+      <button class="btn btn-primary" id="closeQrBtn" type="button">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    const scenarios = {
+      normal: { p1: "6.4 бар", p2: "4.8 бар", t1: "82.0 °C", t2: "54.5 °C", level: "", msg: "[OK] БР-00: ΔP = 1.6 бар, ΔT = 27.5 °C. Гидравлический и температурный режимы в норме." },
+leak: { p1: "3.1 бар ↓", p2: "2.9 бар ↓", t1: "79.5 °C", t2: "51.0 °C", level: "danger", msg: "[CRITICAL] БР-01: Резкое падение давления на подаче. Вероятна утечка / порыв контура!" },
+air: { p1: "6.5 бар", p2: "4.9 бар", t1: "83.0 °C", t2: "78.2 °C ↑", level: "warn", msg: "[WARNING] БР-02: Малый температурный перепад (ΔT = 4.8 °C). Проверьте теплообменник." },
+offline: { p1: "NULL", p2: "NULL", t1: "NULL", t2: "NULL", level: "danger", msg: "[ALARM] БР-04: Таймаут опроса контроллера по шине RS-485 (Modbus RTU) > 180 сек." }
+};
+const buttons = document.querySelectorAll(".sim-btn");
+buttons.forEach(btn => {
+btn.addEventListener("click", () => {
+buttons.forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+const d = scenarios[btn.dataset.mode];
+document.getElementById("valP1").textContent = d.p1;
+document.getElementById("valP2").textContent = d.p2;
+document.getElementById("valT1").textContent = d.t1;
+document.getElementById("valT2").textContent = d.t2;
+const alertBox = document.getElementById("simAlert");
+alertBox.className = "alert-box " + d.level;
+alertBox.textContent = d.msg;
+});
+});
+document.getElementById("openQrBtn").addEventListener("click", () => document.getElementById("qrModal").classList.add("open"));
+document.getElementById("closeQrBtn").addEventListener("click", () => document.getElementById("qrModal").classList.remove("open"));
+document.getElementById("copyPitchBtn").addEventListener("click", function() {
+const text = "Здравствуйте! Я Семён Борисовский — инженерные системы ЖКХ (4 разряд электрика и сантехника), переподготовка ТГУ по системному анализу, английский B2. Сайт и демо проекта диспетчеризации ИТП: github.io | Почта: semion.borisovi@mail.ru";
+navigator.clipboard.writeText(text).then(() => {
+this.textContent = "Визитка скопирована ✓";
+setTimeout(() => { this.textContent = "Скопировать визитку для HR"; }, 2000);
+});
+});
